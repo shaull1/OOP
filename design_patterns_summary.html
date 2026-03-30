@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Patterns 2026B — סיכום שיעורים</title>
+  <style>
+    :root {
+      --bg:        #0f1117;
+      --surface:   #1a1d27;
+      --surface2:  #22263a;
+      --border:    #2e3350;
+      --accent:    #6c63ff;
+      --accent2:   #00d2ff;
+      --green:     #22c55e;
+      --yellow:    #f59e0b;
+      --red:       #ef4444;
+      --text:      #e2e8f0;
+      --muted:     #8892b0;
+      --radius:    12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: linear-gradient(135deg, #1a1d27 0%, #12152a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 2rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% -20%, rgba(108,99,255,.35) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(108,99,255,.18);
+      border: 1px solid rgba(108,99,255,.45);
+      color: #a29bfe;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #a29bfe, #00d2ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: .5rem;
+    }
+    header .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    header .meta {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    header .meta-item {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    header .meta-item span.dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      box-shadow: 0 0 6px var(--green);
+    }
+
+    /* ─── LAYOUT ─── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin: 2.5rem 0 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── OVERVIEW CARDS ─── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+    }
+    .stat-card .num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-card .label {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    /* ─── PATTERN TYPE LEGEND ─── */
+    .legend {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    .pill {
+      padding: .2rem .7rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .pill-creational  { background: rgba(108,99,255,.2);  color: #a29bfe; border: 1px solid rgba(108,99,255,.4); }
+    .pill-structural  { background: rgba(0,210,255,.15);  color: #67e8f9; border: 1px solid rgba(0,210,255,.35); }
+    .pill-behavioral  { background: rgba(34,197,94,.15);  color: #86efac; border: 1px solid rgba(34,197,94,.35); }
+
+    /* ─── WEEK CARD ─── */
+    .week-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .week-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 24px rgba(108,99,255,.15);
+    }
+
+    .week-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+    .week-num {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-weight: 800;
+      font-size: .85rem;
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .week-info { flex: 1; }
+    .week-info h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .week-info .week-sub {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-top: .1rem;
+    }
+    .week-tags {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .chevron {
+      color: var(--muted);
+      font-size: 1.1rem;
+      transition: transform .25s;
+      flex-shrink: 0;
+    }
+    .week-card.open .chevron { transform: rotate(180deg); }
+
+    .week-body {
+      display: none;
+      padding: 1.5rem;
+    }
+    .week-card.open .week-body { display: block; }
+
+    /* ─── TABS ─── */
+    .tabs {
+      display: flex;
+      gap: .3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 600;
+      padding: .55rem 1rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color .2s, border-color .2s;
+    }
+    .tab-btn.active {
+      color: var(--accent2);
+      border-bottom-color: var(--accent2);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ─── CONTENT BLOCKS ─── */
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent2);
+      margin: 1.2rem 0 .6rem;
+    }
+    h3:first-child { margin-top: 0; }
+
+    p { color: var(--text); margin-bottom: .8rem; font-size: .92rem; }
+
+    ul, ol {
+      padding-right: 1.4rem;
+      margin-bottom: .9rem;
+      font-size: .92rem;
+    }
+    li { margin-bottom: .35rem; color: var(--text); }
+    li strong { color: var(--accent2); }
+
+    /* ─── FILE TABLE ─── */
+    .file-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .85rem;
+      margin-bottom: 1rem;
+    }
+    .file-table th {
+      text-align: right;
+      padding: .55rem .8rem;
+      color: var(--muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+    }
+    .file-table td {
+      padding: .55rem .8rem;
+      border-bottom: 1px solid rgba(46,51,80,.6);
+      vertical-align: top;
+    }
+    .file-table tr:last-child td { border-bottom: none; }
+    .file-table tr:hover td { background: rgba(108,99,255,.05); }
+    .file-name {
+      font-family: 'Fira Code', 'Consolas', monospace;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .file-role { color: var(--muted); }
+
+    /* ─── CODE BLOCK ─── */
+    .code-wrap {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: auto;
+      margin-bottom: 1rem;
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .45rem .9rem;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .code-bar .lang { color: #a29bfe; font-weight: 600; }
+    pre {
+      padding: 1.1rem;
+      font-size: .82rem;
+      line-height: 1.65;
+      tab-size: 2;
+      overflow-x: auto;
+    }
+    code { font-family: 'Fira Code', 'Consolas', monospace; }
+
+    /* Syntax highlight */
+    .kw  { color: #c792ea; } /* keyword  */
+    .ty  { color: #80cbc4; } /* type     */
+    .fn  { color: #82aaff; } /* function */
+    .st  { color: #c3e88d; } /* string   */
+    .cm  { color: #546e7a; font-style: italic; } /* comment */
+    .nu  { color: #f78c6c; } /* number   */
+
+    /* ─── UML DIAGRAM ─── */
+    .uml {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      font-family: 'Fira Code', monospace;
+      font-size: .78rem;
+      color: #94a3b8;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+    .uml-title { color: var(--accent2); font-weight: 700; margin-bottom: .5rem; }
+    .uml-box {
+      border: 1px solid #6c63ff;
+      border-radius: 6px;
+      display: inline-block;
+      min-width: 220px;
+      margin: .5rem;
+    }
+    .uml-class-name {
+      background: rgba(108,99,255,.25);
+      padding: .35rem .7rem;
+      text-align: center;
+      color: #c3b3fd;
+      font-weight: 700;
+      border-bottom: 1px solid #6c63ff;
+    }
+    .uml-section {
+      padding: .35rem .7rem;
+      border-bottom: 1px solid rgba(108,99,255,.3);
+    }
+    .uml-section:last-child { border-bottom: none; }
+    .uml-field { color: #80cbc4; }
+    .uml-method { color: #82aaff; }
+    .uml-private { color: #ef9a9a; }
+    .uml-center { text-align: center; margin: .5rem 0; }
+
+    /* ─── KEY POINTS ─── */
+    .key-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: .9rem;
+      margin-bottom: 1rem;
+    }
+    .kp {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .9rem 1rem;
+      font-size: .85rem;
+    }
+    .kp .kp-icon { font-size: 1.3rem; margin-bottom: .4rem; }
+    .kp .kp-title { font-weight: 700; color: var(--accent2); margin-bottom: .3rem; }
+    .kp p { margin: 0; color: var(--muted); font-size: .82rem; }
+
+    /* ─── CALLOUT ─── */
+    .callout {
+      border-radius: 8px;
+      padding: .9rem 1.1rem;
+      margin-bottom: 1rem;
+      font-size: .88rem;
+      display: flex;
+      gap: .7rem;
+      align-items: flex-start;
+    }
+    .callout-info  { background: rgba(0,210,255,.08); border: 1px solid rgba(0,210,255,.3); }
+    .callout-warn  { background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.3); }
+    .callout-good  { background: rgba(34,197,94,.08);  border: 1px solid rgba(34,197,94,.3); }
+    .callout-icon  { font-size: 1.1rem; flex-shrink: 0; margin-top: .05rem; }
+    .callout-body  { flex: 1; }
+    .callout-body strong { display: block; margin-bottom: .2rem; }
+
+    /* ─── PROGRESS ─── */
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      margin-bottom: 1rem;
+    }
+    .progress-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: .88rem;
+    }
+    .progress-label { min-width: 90px; color: var(--muted); }
+    .progress-bar-wrap {
+      flex: 1;
+      background: var(--surface2);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .progress-val { min-width: 40px; text-align: left; color: var(--text); font-weight: 600; font-size: .8rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: .8rem;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .week-header { flex-wrap: wrap; }
+      .week-tags { margin-top: .5rem; }
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════ HEADER ══════════════════════════ -->
+<header>
+  <div class="badge">אוניברסיטת אריאל • 2026B</div>
+  <h1>Design Patterns — סיכום שיעורים</h1>
+  <p class="subtitle">קורס תבניות עיצוב בג'אווה | מרצה: Barak Sharabi</p>
+  <div class="meta">
+    <span class="meta-item"><span class="dot"></span> קורס פעיל — שבועות חדשים מתווספים</span>
+    <span class="meta-item">🔗 <a href="https://github.com/Design-Patterns-Ariel/Design-Patterns_2026B" style="color:var(--accent2);text-decoration:none" target="_blank">GitHub Repository</a></span>
+    <span class="meta-item">☕ Java (IntelliJ IDEA)</span>
+  </div>
+</header>
+
+<!-- ══════════════════════════ MAIN ══════════════════════════ -->
+<div class="container">
+
+  <!-- Overview Stats -->
+  <div class="section-title">סקירה כללית</div>
+  <div class="overview-grid">
+    <div class="stat-card">
+      <div class="num">2</div>
+      <div class="label">שבועות שנלמדו</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">1</div>
+      <div class="label">תבנית עיצוב עד כה</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">11</div>
+      <div class="label">קבצי Java</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">3</div>
+      <div class="label">קטגוריות תבניות</div>
+    </div>
+  </div>
+
+  <!-- What are Design Patterns -->
+  <div class="callout callout-info">
+    <span class="callout-icon">💡</span>
+    <div class="callout-body">
+      <strong>מה זה Design Patterns?</strong>
+      תבנית עיצוב היא פתרון כללי וחוזר לבעיה נפוצה בתכנון תוכנה. זו אינה שורת קוד מוכנה — אלא תבנית / תיאור של דרך לפתור בעיה שניתן להשתמש בה במצבים שונים.
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <span class="legend-item"><span class="pill pill-creational">Creational</span> יצירה — כיצד יוצרים אובייקטים</span>
+    <span class="legend-item"><span class="pill pill-structural">Structural</span> מבני — כיצד מרכיבים אובייקטים</span>
+    <span class="legend-item"><span class="pill pill-behavioral">Behavioral</span> התנהגותי — תקשורת בין אובייקטים</span>
+  </div>
+
+  <!-- ══════════ WEEK 01 ══════════ -->
+  <div class="section-title">שיעורים</div>
+
+  <div class="week-card open" id="week01">
+    <div class="week-header" onclick="toggleWeek('week01')">
+      <div class="week-num">01</div>
+      <div class="week-info">
+        <h2>Singleton — הצגת הבעיה</h2>
+        <div class="week-sub">מדוע צריך אובייקט יחיד? הדגמה עם חיבור למסד נתונים</div>
+      </div>
+      <div class="week-tags">
+        <span class="pill pill-creational">Creational</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+
+    <div class="week-body">
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('w1','overview')">סקירה</button>
+        <button class="tab-btn" onclick="switchTab('w1','files')">קבצים</button>
+        <button class="tab-btn" onclick="switchTab('w1','code')">קוד מרכזי</button>
+        <button class="tab-btn" onclick="switchTab('w1','uml')">דיאגרמה</button>
+      </div>
+
+      <!-- TAB: overview -->
+      <div class="tab-panel active" id="w1-overview">
+        <h3>מטרת השיעור</h3>
+        <p>
+          בשיעור הראשון המרצה מציג את <strong>הבעיה</strong> שהתבנית Singleton באה לפתור:
+          כאשר מחלקות שונות מייצרות כל אחת את ה-DB שלה, נוצרים חיבורים מרובים ומשאבים מבוזבזים.
+        </p>
+
+        <div class="key-points">
+          <div class="kp">
+            <div class="kp-icon">⚠️</div>
+            <div class="kp-title">הבעיה</div>
+            <p>כל מחלקה (Dashboard, Settings, Test) קוראת <code>new Db(...)</code> בעצמה — יוצרת חיבורי DB כפולים.</p>
+          </div>
+          <div class="kp">
+            <div class="kp-icon">🔧</div>
+            <div class="kp-title">הפתרון הראשוני</div>
+            <p>מחלקת <code>Shared</code> מחזיקה instance יחיד סטטי ומספקת אותו לכולם.</p>
+          </div>
+          <div class="kp">
+            <div class="kp-icon">🧭</div>
+            <div class="kp-title">המסקנה</div>
+            <p>Shared היא Proto-Singleton — הכנה לתבנית הרשמית שתוצג בשבוע הבא.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-body">
+            <strong>בעיה שהוצגה בשיעור</strong>
+            Dashboard יוצר <code>new Db("127.0.0.1", 3000)</code> — ואז Settings יוצר עוד אחד, ו-Test עוד אחד.
+            כל אחד חושב שהוא עובד עם ה-DB "שלו", אבל זה בזבוז ועלול לגרום לאי-עקביות.
+          </div>
+        </div>
+
+        <div class="callout callout-good">
+          <span class="callout-icon">✅</span>
+          <div class="callout-body">
+            <strong>הפתרון של שבוע 1: Shared class</strong>
+            <code>Products</code> ו-<code>Settings</code> עברו להשתמש ב-<code>Shared.getDb()</code> —
+            instance אחד שכולם משתפים.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: files -->
+      <div class="tab-panel" id="w1-files">
+        <table class="file-table">
+          <thead>
+            <tr>
+              <th>קובץ</th>
+              <th>תפקיד</th>
+              <th>הערה</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="file-name">Db.java</td>
+              <td class="file-role">מחלקת DB מדומה עם host, port ומתודות שאילתה</td>
+              <td><span class="pill pill-creational">הבעיה</span></td>
+            </tr>
+            <tr>
+              <td class="file-name">Shared.java</td>
+              <td class="file-role">Proto-Singleton: מחזיק instance סטטי אחד של DB ומספק אותו ל-getDb()</td>
+              <td><span class="pill pill-structural">הפתרון</span></td>
+            </tr>
+            <tr>
+              <td class="file-name">Dashboard.java</td>
+              <td class="file-role">עדיין קורא new Db() בעצמו — מדגים את הבעיה</td>
+              <td style="color:var(--red)">❌ בעייתי</td>
+            </tr>
+            <tr>
+              <td class="file-name">Products.java</td>
+              <td class="file-role">משתמש ב-Shared.getDb() — גישה נכונה</td>
+              <td style="color:var(--green)">✅ נכון</td>
+            </tr>
+            <tr>
+              <td class="file-name">Settings.java</td>
+              <td class="file-role">משתמש ב-Shared.getDb().getUser("Artur")</td>
+              <td style="color:var(--green)">✅ נכון</td>
+            </tr>
+            <tr>
+              <td class="file-name">Test.java</td>
+              <td class="file-role">עדיין new Db() ישיר — מדגים גישה ישנה</td>
+              <td style="color:var(--red)">❌ ישן</td>
+            </tr>
+            <tr>
+              <td class="file-name">Main.java</td>
+              <td class="file-role">נקודת כניסה — Hello World בסיסי</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TAB: code -->
+      <div class="tab-panel" id="w1-code">
+        <h3>Shared.java — Proto-Singleton</h3>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span class="lang">Java</span>
+            <span>Shared.java</span>
+          </div>
+          <pre><code><span class="kw">package</span> Week01;
+
+<span class="kw">public class</span> <span class="ty">Shared</span> {
+    <span class="cm">// instance סטטי אחד — נוצר פעם אחת בלבד</span>
+    <span class="kw">private static</span> <span class="ty">Db</span> DB = <span class="kw">new</span> <span class="ty">Db</span>(<span class="st">"127.0.0.1"</span>, <span class="nu">3000</span>);
+
+    <span class="cm">// מתודה סטטית שמחזירה את ה-instance היחיד</span>
+    <span class="kw">public static</span> <span class="ty">Db</span> <span class="fn">getDb</span>() {
+        <span class="kw">return</span> DB;
+    }
+}</code></pre>
+        </div>
+
+        <h3>Dashboard.java — הבעיה</h3>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span class="lang">Java</span>
+            <span>Dashboard.java — גישה שגויה</span>
+          </div>
+          <pre><code><span class="kw">public class</span> <span class="ty">Dashboard</span> {
+    <span class="cm">// ❌ יוצר DB חדש בעצמו — בעיה!</span>
+    <span class="ty">Db</span> db = <span class="kw">new</span> <span class="ty">Db</span>(<span class="st">"127.0.0.1"</span>, <span class="nu">3000</span>);
+}</code></pre>
+        </div>
+
+        <h3>Products.java — הפתרון</h3>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span class="lang">Java</span>
+            <span>Products.java — גישה נכונה</span>
+          </div>
+          <pre><code><span class="kw">public class</span> <span class="ty">Products</span> {
+    <span class="cm">// ✅ משתמש ב-instance המשותף</span>
+    <span class="kw">public void</span> <span class="fn">load</span>() {
+        <span class="ty">Shared</span>.<span class="fn">getDb</span>().<span class="fn">getAllProducts</span>();
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- TAB: uml -->
+      <div class="tab-panel" id="w1-uml">
+        <h3>דיאגרמת מחלקות — שבוע 1</h3>
+        <div class="uml" style="overflow-x:auto">
+          <div style="display:flex; gap:1.5rem; flex-wrap:wrap; align-items:flex-start; justify-content:center;">
+
+            <div style="display:flex; flex-direction:column; align-items:center; gap:.3rem;">
+              <div class="uml-box" style="border-color:#ef4444">
+                <div class="uml-class-name" style="background:rgba(239,68,68,.2); color:#fca5a5">Dashboard</div>
+                <div class="uml-section"><span class="uml-field">- db : Db</span></div>
+                <div class="uml-section"><span class="uml-method">+ load() : void</span></div>
+              </div>
+              <div style="color:#ef4444; font-size:.75rem">❌ new Db() ישיר</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:center; gap:.3rem;">
+              <div class="uml-box" style="border-color:#22c55e">
+                <div class="uml-class-name" style="background:rgba(34,197,94,.2); color:#86efac">Shared</div>
+                <div class="uml-section"><span class="uml-private">- DB : Db</span> <span style="color:#546e7a; font-size:.75rem">«static»</span></div>
+                <div class="uml-section"><span class="uml-method">+ getDb() : Db</span> <span style="color:#546e7a; font-size:.75rem">«static»</span></div>
+              </div>
+              <div style="color:#22c55e; font-size:.75rem">✅ Proto-Singleton</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:center; gap:.3rem;">
+              <div class="uml-box">
+                <div class="uml-class-name">Db</div>
+                <div class="uml-section">
+                  <div class="uml-field">+ host : String</div>
+                  <div class="uml-field">+ port : int</div>
+                </div>
+                <div class="uml-section">
+                  <div class="uml-method">+ start() : void</div>
+                  <div class="uml-method">+ getUser(id) : void</div>
+                  <div class="uml-method">+ getAllProducts() : void</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div style="margin-top:1rem; font-size:.75rem; color:#546e7a; text-align:center">
+            Products ו-Settings קוראים Shared.getDb() ← אובייקט Db אחד משותף לכולם
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /week-body -->
+  </div><!-- /week01 -->
+
+
+  <!-- ══════════ WEEK 02 ══════════ -->
+  <div class="week-card open" id="week02">
+    <div class="week-header" onclick="toggleWeek('week02')">
+      <div class="week-num">02</div>
+      <div class="week-info">
+        <h2>Singleton — מימוש מלא ורשמי</h2>
+        <div class="week-sub">תבנית Singleton עם Logger — constructor פרטי, instance סטטי, factory method</div>
+      </div>
+      <div class="week-tags">
+        <span class="pill pill-creational">Creational</span>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+
+    <div class="week-body">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('w2','overview')">סקירה</button>
+        <button class="tab-btn" onclick="switchTab('w2','files')">קבצים</button>
+        <button class="tab-btn" onclick="switchTab('w2','code')">קוד מרכזי</button>
+        <button class="tab-btn" onclick="switchTab('w2','uml')">דיאגרמה</button>
+        <button class="tab-btn" onclick="switchTab('w2','rules')">כללים</button>
+      </div>
+
+      <!-- overview -->
+      <div class="tab-panel active" id="w2-overview">
+        <h3>מטרת השיעור</h3>
+        <p>
+          שיעור זה מציג את <strong>מימוש Singleton הרשמי</strong> בג'אווה.
+          הדוגמה היא מחלקת <code>Logger</code> — מחלקה ש<strong>תמיד צריכה להיות instance יחיד</strong>
+          בכל האפליקציה, כי כולם כותבים לאותו לוג.
+        </p>
+
+        <div class="key-points">
+          <div class="kp">
+            <div class="kp-icon">🔒</div>
+            <div class="kp-title">Constructor פרטי</div>
+            <p><code>private Logger()</code> — מונע יצירת אובייקטים מבחוץ עם <code>new</code>.</p>
+          </div>
+          <div class="kp">
+            <div class="kp-icon">📦</div>
+            <div class="kp-title">Instance סטטי פרטי</div>
+            <p><code>private static Logger instance = null</code> — ה-instance היחיד.</p>
+          </div>
+          <div class="kp">
+            <div class="kp-icon">🏭</div>
+            <div class="kp-title">Factory Method</div>
+            <p><code>public static Logger getLogger()</code> — הדרך היחידה לקבל את האובייקט.</p>
+          </div>
+          <div class="kp">
+            <div class="kp-icon">🧪</div>
+            <div class="kp-title">הוכחה בקוד</div>
+            <p>שדה COUNT מוכיח שה-constructor רץ פעם אחת בלבד, גם אחרי 100 קריאות ל-getLogger().</p>
+          </div>
+        </div>
+
+        <h3>תרחיש הלמידה</h3>
+        <p>שלוש מחלקות (Main, Test, Example) קוראות ל-<code>Logger.getLogger()</code> וכותבות לוגים. בסוף, כל הלוגים נמצאים ברשימה אחת — כי יש רק instance אחד. זהו כוחה של התבנית.</p>
+
+        <div class="callout callout-good">
+          <span class="callout-icon">🎯</span>
+          <div class="callout-body">
+            <strong>תוצאת ההרצה</strong>
+            100 קריאות ל-<code>getLogger()</code> מ-Main, 10 מ-Test, 10 מ-Example —
+            COUNT נשאר <strong>1</strong>. רק אובייקט אחד נוצר אי פעם.
+          </div>
+        </div>
+      </div>
+
+      <!-- files -->
+      <div class="tab-panel" id="w2-files">
+        <table class="file-table">
+          <thead>
+            <tr>
+              <th>קובץ</th>
+              <th>תפקיד</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="file-name">Logger.java</td>
+              <td class="file-role">
+                <strong>ה-Singleton.</strong> Constructor פרטי, instance סטטי null,
+                getLogger() עם lazy initialization, שדה COUNT, ArrayList של לוגים עם timestamp.
+              </td>
+            </tr>
+            <tr>
+              <td class="file-name">Main.java</td>
+              <td class="file-role">
+                קורא getLogger(), מוסיף 10 לוגים, מפעיל Test ו-Example,
+                מדפיס את כל הלוגים, קורא getLogger() עוד 100 פעמים ומדפיס COUNT.
+              </td>
+            </tr>
+            <tr>
+              <td class="file-name">Test.java</td>
+              <td class="file-role">
+                קורא getLogger() ומוסיף 10 "Test Error" לאותה רשימה משותפת.
+              </td>
+            </tr>
+            <tr>
+              <td class="file-name">Example.java</td>
+              <td class="file-role">
+                קורא getLogger() ומוסיף 10 "Example Error" לאותה רשימה משותפת.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- code -->
+      <div class="tab-panel" id="w2-code">
+        <h3>Logger.java — Singleton מלא</h3>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span class="lang">Java</span>
+            <span>Logger.java</span>
+          </div>
+          <pre><code><span class="kw">package</span> Week02;
+<span class="kw">import</span> java.util.ArrayList;
+<span class="kw">import</span> java.util.Date;
+
+<span class="kw">public class</span> <span class="ty">Logger</span> {
+
+    <span class="cm">// 1. שדה סטטי פרטי — ה-instance היחיד (מתחיל null)</span>
+    <span class="kw">private static</span> <span class="ty">Logger</span> instance = <span class="kw">null</span>;
+
+    <span class="cm">// 2. מונה — להוכיח שה-constructor רץ פעם אחת</span>
+    <span class="kw">public static int</span> COUNT = <span class="nu">0</span>;
+
+    <span class="cm">// 3. נתונים — רשימת לוגים</span>
+    <span class="kw">private</span> <span class="ty">ArrayList</span>&lt;<span class="ty">String</span>&gt; logs = <span class="kw">new</span> <span class="ty">ArrayList</span>&lt;&gt;();
+
+    <span class="cm">// 4. Constructor פרטי — אי אפשר new Logger() מבחוץ</span>
+    <span class="kw">private</span> <span class="fn">Logger</span>() {
+        COUNT++;
+    }
+
+    <span class="cm">// 5. Factory Method — הדרך היחידה לקבל את האובייקט</span>
+    <span class="kw">public static</span> <span class="ty">Logger</span> <span class="fn">getLogger</span>() {
+        <span class="kw">if</span> (instance == <span class="kw">null</span>)       <span class="cm">// רק בפעם הראשונה</span>
+            instance = <span class="kw">new</span> <span class="ty">Logger</span>();
+        <span class="kw">return</span> instance;            <span class="cm">// תמיד מחזיר את אותו אובייקט</span>
+    }
+
+    <span class="cm">// 6. מתודת לוגינג — מוסיפה timestamp אוטומטי</span>
+    <span class="kw">public void</span> <span class="fn">log</span>(<span class="ty">String</span> message) {
+        logs.<span class="fn">add</span>(<span class="kw">new</span> <span class="ty">Date</span>() + <span class="st">" | "</span> + message);
+    }
+
+    <span class="cm">// 7. הצגת כל הלוגים</span>
+    <span class="kw">public void</span> <span class="fn">printLogs</span>() {
+        logs.<span class="fn">forEach</span>(System.out::println);
+    }
+}</code></pre>
+        </div>
+
+        <h3>Main.java — שימוש</h3>
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span class="lang">Java</span>
+            <span>Main.java</span>
+          </div>
+          <pre><code><span class="ty">Logger</span> logger = <span class="ty">Logger</span>.<span class="fn">getLogger</span>();
+
+<span class="cm">// הוספת 10 לוגים</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; <span class="nu">10</span>; i++)
+    logger.<span class="fn">log</span>(<span class="st">"Main Log "</span> + i);
+
+<span class="cm">// Test ו-Example כותבים לאותו instance</span>
+<span class="ty">Test</span>.<span class="fn">main</span>(<span class="kw">null</span>);
+<span class="ty">Example</span>.<span class="fn">main</span>(<span class="kw">null</span>);
+
+<span class="cm">// הדפסת כל הלוגים (30 סה"כ)</span>
+logger.<span class="fn">printLogs</span>();
+
+<span class="cm">// קריאה 100 פעמים — COUNT עדיין 1!</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; <span class="nu">100</span>; i++)
+    <span class="ty">Logger</span>.<span class="fn">getLogger</span>();
+
+System.out.<span class="fn">println</span>(<span class="st">"COUNT = "</span> + <span class="ty">Logger</span>.COUNT); <span class="cm">// COUNT = 1</span></code></pre>
+        </div>
+      </div>
+
+      <!-- uml -->
+      <div class="tab-panel" id="w2-uml">
+        <h3>דיאגרמת UML — Singleton Pattern</h3>
+        <div class="uml">
+          <div style="display:flex; justify-content:center;">
+            <div class="uml-box" style="min-width:280px">
+              <div class="uml-class-name">Logger</div>
+              <div class="uml-section">
+                <div class="uml-private">- instance : Logger</div>
+                <div style="color:#546e7a; font-size:.72rem; margin-right:.5rem">«static, null»</div>
+                <div class="uml-private">- logs : ArrayList&lt;String&gt;</div>
+                <div class="uml-field">+ COUNT : int</div>
+                <div style="color:#546e7a; font-size:.72rem; margin-right:.5rem">«static»</div>
+              </div>
+              <div class="uml-section">
+                <div class="uml-private">- Logger()</div>
+                <div style="color:#546e7a; font-size:.72rem; margin-right:.5rem">«constructor פרטי»</div>
+                <div class="uml-method">+ getLogger() : Logger</div>
+                <div style="color:#546e7a; font-size:.72rem; margin-right:.5rem">«static factory»</div>
+                <div class="uml-method">+ log(msg: String) : void</div>
+                <div class="uml-method">+ printLogs() : void</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem; display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; font-size:.8rem">
+            <div style="text-align:center; color:#86efac">Main ──→ Logger.getLogger()</div>
+            <div style="text-align:center; color:#86efac">Test ──→ Logger.getLogger()</div>
+            <div style="text-align:center; color:#86efac">Example ──→ Logger.getLogger()</div>
+          </div>
+          <div style="text-align:center; margin-top:.8rem; color:#546e7a; font-size:.75rem">
+            כל שלוש המחלקות מקבלות את אותו אובייקט Logger — instance יחיד
+          </div>
+        </div>
+      </div>
+
+      <!-- rules -->
+      <div class="tab-panel" id="w2-rules">
+        <h3>3 כללי זהב של Singleton</h3>
+        <ul>
+          <li><strong>Constructor פרטי</strong> — <code>private Logger()</code><br>
+          <span style="color:var(--muted); font-size:.85rem">מונע שימוש ב-<code>new Logger()</code> מחוץ למחלקה</span></li>
+          <li><strong>Instance סטטי פרטי</strong> — <code>private static Logger instance = null</code><br>
+          <span style="color:var(--muted); font-size:.85rem">האובייקט שמור במחלקה עצמה, לא נגיש ישירות</span></li>
+          <li><strong>Factory Method סטטי ציבורי</strong> — <code>public static Logger getLogger()</code><br>
+          <span style="color:var(--muted); font-size:.85rem">הדרך היחידה לקבל את האובייקט — בודק אם קיים, אחרת יוצר</span></li>
+        </ul>
+
+        <h3>מתי להשתמש ב-Singleton?</h3>
+        <ul>
+          <li>חיבור למסד נתונים (רק חיבור אחד)</li>
+          <li>מערכת Logging (לוג אחד לכל האפליקציה)</li>
+          <li>Configuration / Settings (הגדרות גלובליות)</li>
+          <li>Cache מרכזי</li>
+          <li>Thread Pool Manager</li>
+        </ul>
+
+        <h3>Lazy vs Eager Initialization</h3>
+        <div class="callout callout-info">
+          <span class="callout-icon">📖</span>
+          <div class="callout-body">
+            <strong>Lazy (כפי שנלמד)</strong> — האובייקט נוצר רק כשצריך אותו בפעם הראשונה.
+            מתאים לאובייקטים כבדים שלא תמיד נדרשים.
+          </div>
+        </div>
+        <div class="callout callout-info">
+          <span class="callout-icon">⚡</span>
+          <div class="callout-body">
+            <strong>Eager</strong> — <code>private static Logger instance = new Logger()</code>
+            האובייקט נוצר מיד עם טעינת המחלקה. פשוט יותר, בטוח ל-multi-thread.
+          </div>
+        </div>
+
+        <h3>בעיה ב-Multi-Threading (לתשומת לב)</h3>
+        <div class="callout callout-warn">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-body">
+            <strong>גרסת הקוד שנלמדה אינה Thread-Safe!</strong>
+            אם שני threads נכנסים יחד ל-<code>if (instance == null)</code>, יכולים להיווצר שני instances.
+            הפתרון: <code>synchronized</code> או Double-Checked Locking — ייתכן שיועלה בשבועות הבאים.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /week-body -->
+  </div><!-- /week02 -->
+
+
+  <!-- ══════════ PROGRESS / COMING SOON ══════════ -->
+  <div class="section-title">התקדמות הקורס</div>
+
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; margin-bottom:1.5rem;">
+    <div class="progress-list">
+      <div class="progress-item">
+        <span class="progress-label">Creational</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:15%"></div>
+        </div>
+        <span class="progress-val">Singleton ✅</span>
+      </div>
+      <div class="progress-item">
+        <span class="progress-label">Structural</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:0%"></div>
+        </div>
+        <span class="progress-val" style="color:var(--muted)">טרם</span>
+      </div>
+      <div class="progress-item">
+        <span class="progress-label">Behavioral</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:0%"></div>
+        </div>
+        <span class="progress-val" style="color:var(--muted)">טרם</span>
+      </div>
+    </div>
+
+    <h3 style="margin-top:1rem">תבניות Creational אפשריות להמשך</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem;">
+      <span class="pill pill-creational">✅ Singleton</span>
+      <span class="pill" style="background:var(--surface2); color:var(--muted); border:1px solid var(--border)">Factory Method</span>
+      <span class="pill" style="background:var(--surface2); color:var(--muted); border:1px solid var(--border)">Abstract Factory</span>
+      <span class="pill" style="background:var(--surface2); color:var(--muted); border:1px solid var(--border)">Builder</span>
+      <span class="pill" style="background:var(--surface2); color:var(--muted); border:1px solid var(--border)">Prototype</span>
+    </div>
+  </div>
+
+  <!-- ══════════ CHEAT SHEET ══════════ -->
+  <div class="section-title">גיליון עזר — Singleton</div>
+
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:2rem;">
+    <div style="background:var(--surface2); padding:1rem 1.5rem; border-bottom:1px solid var(--border); font-weight:700; color:var(--accent2);">
+      Singleton Pattern — Template
+    </div>
+    <div class="code-wrap" style="border:none; border-radius:0; margin:0;">
+      <pre style="padding:1.3rem"><code><span class="kw">public class</span> <span class="ty">MySingleton</span> {
+
+    <span class="cm">// שלב 1: instance סטטי פרטי</span>
+    <span class="kw">private static</span> <span class="ty">MySingleton</span> instance = <span class="kw">null</span>;
+
+    <span class="cm">// שלב 2: constructor פרטי</span>
+    <span class="kw">private</span> <span class="fn">MySingleton</span>() { }
+
+    <span class="cm">// שלב 3: factory method סטטי ציבורי</span>
+    <span class="kw">public static</span> <span class="ty">MySingleton</span> <span class="fn">getInstance</span>() {
+        <span class="kw">if</span> (instance == <span class="kw">null</span>)
+            instance = <span class="kw">new</span> <span class="ty">MySingleton</span>();
+        <span class="kw">return</span> instance;
+    }
+
+    <span class="cm">// ... שאר הלוגיקה של המחלקה</span>
+}</code></pre>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <p>Design Patterns 2026B · אוניברסיטת אריאל · מרצה: Barak Sharabi</p>
+  <p style="margin-top:.4rem">
+    <a href="https://github.com/Design-Patterns-Ariel/Design-Patterns_2026B" target="_blank">GitHub Repository</a>
+    &nbsp;·&nbsp; מעודכן לפי שבוע 2
+  </p>
+</footer>
+
+<script>
+  function toggleWeek(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+
+  function switchTab(weekPrefix, tabName) {
+    // find all panels and buttons in this week
+    const card = document.getElementById('week0' + (weekPrefix === 'w1' ? '1' : '2'));
+    const allPanels = card.querySelectorAll('.tab-panel');
+    const allBtns   = card.querySelectorAll('.tab-btn');
+
+    allPanels.forEach(p => p.classList.remove('active'));
+    allBtns.forEach(b => b.classList.remove('active'));
+
+    card.querySelector('#' + weekPrefix + '-' + tabName).classList.add('active');
+    // activate button by matching text content
+    allBtns.forEach(b => {
+      const map = {
+        overview: 'סקירה', files: 'קבצים', code: 'קוד מרכזי', uml: 'דיאגרמה', rules: 'כללים'
+      };
+      if (b.textContent.trim() === map[tabName]) b.classList.add('active');
+    });
+  }
+</script>
+
+</body>
+</html>

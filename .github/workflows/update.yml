@@ -1,0 +1,35 @@
+name: Update Design Patterns Summary
+
+on:
+  schedule:
+    - cron: '0 19 * * 1'  # Every Monday 22:00 Israel time (UTC+2)
+  workflow_dispatch:        # Allow manual trigger from GitHub UI
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout my repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install anthropic requests
+
+      - name: Run update script
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python update_summary.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add design_patterns_summary.html
+          git diff --cached --quiet || git commit -m "📚 Update summary - $(date +'%d/%m/%Y')"
+          git push
